@@ -1,0 +1,65 @@
+.reservas-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.reserva-card {
+  padding: 1.5rem;
+
+  &.cancelada {
+    opacity: 0.7;
+  }
+}
+
+.reserva-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+
+  .codigo {
+    font-size: 0.8125rem;
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  h3 {
+    font-size: 1.0625rem;
+    margin-top: 0.25rem;
+  }
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+
+  span {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.125rem;
+  }
+
+  .total { color: var(--color-primary); }
+}
+
+.reserva-actions {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.empty-state {
+  padding: 3rem;
+  text-align: center;
+
+  p { margin: 0.5rem 0 1.5rem; color: var(--color-text-secondary); }
+}
+
+@media (max-width: 768px) {
+  .info-grid { grid-template-columns: 1fr 1fr; }
+}

@@ -1,0 +1,127 @@
+.mapa-layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.recintos-panel {
+  padding: 1rem;
+  max-height: calc(100vh - 180px);
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.recintos-list {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.recinto-item {
+  text-align: left;
+  padding: 0.875rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font);
+
+  strong {
+    display: block;
+    font-size: 0.9375rem;
+    margin-bottom: 0.25rem;
+  }
+
+  span {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+  }
+
+  small {
+    display: block;
+    margin-top: 0.375rem;
+    font-size: 0.75rem;
+    color: var(--color-primary);
+  }
+
+  &:hover, &.active {
+    border-color: var(--color-secondary);
+    background: var(--color-primary-tint);
+  }
+
+  &.active {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-sm);
+  }
+}
+
+.empty {
+  text-align: center;
+  color: var(--color-text-secondary);
+  padding: 1rem;
+}
+
+.map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  gap: 1rem;
+
+  h2 {
+    font-size: 1.25rem;
+    margin-bottom: 0.25rem;
+  }
+
+  p {
+    color: var(--color-text-secondary);
+    font-size: 0.9375rem;
+  }
+}
+
+.canchas-resumen {
+  margin-top: 1rem;
+  padding: 1.25rem;
+
+  h3 {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  li {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    padding: 0.375rem 0;
+    border-bottom: 1px solid var(--color-border);
+
+    &:last-child { border-bottom: none; }
+  }
+}
+
+@media (max-width: 900px) {
+  .mapa-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .recintos-panel {
+    max-height: 320px;
+  }
+}

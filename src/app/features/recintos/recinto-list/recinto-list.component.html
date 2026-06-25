@@ -1,0 +1,29 @@
+<div class="container">
+  <div class="page-header">
+    <h1>Recintos deportivos</h1>
+    <p>Explora canchas disponibles en todo Chile</p>
+  </div>
+
+  <app-search-bar
+    [deportes]="deportes"
+    [comunas]="comunas"
+    (search)="onSearch($event)"
+  />
+
+  <div class="results-header">
+    <h2>{{ recintos.length }} recintos encontrados</h2>
+  </div>
+
+  @if (recintos.length > 0) {
+    <div class="grid-cards">
+      @for (recinto of recintos; track recinto.id) {
+        <app-recinto-card [recinto]="recinto" />
+      }
+    </div>
+  } @else {
+    <div class="empty-state">
+      <h3>No se encontraron recintos</h3>
+      <p>Prueba con otros filtros o términos de búsqueda</p>
+    </div>
+  }
+</div>

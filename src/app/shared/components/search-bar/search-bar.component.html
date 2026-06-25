@@ -1,0 +1,45 @@
+<div class="search-bar" [class.compact]="compact">
+  <div class="search-main">
+    <div class="search-input-wrap">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+      </svg>
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Buscar recintos, comunas o ciudades..."
+        [(ngModel)]="busqueda"
+        (keyup.enter)="onSearch()"
+      />
+    </div>
+    <button class="btn btn-primary" (click)="onSearch()">Buscar</button>
+  </div>
+
+  @if (showFilters) {
+    <div class="filters">
+      <select class="filter-select" [(ngModel)]="deporte" (change)="onSearch()">
+        <option value="">Todos los deportes</option>
+        @for (d of deportes; track d) {
+          <option [value]="d">{{ d | titlecase }}</option>
+        }
+      </select>
+
+      <select class="filter-select" [(ngModel)]="comuna" (change)="onSearch()">
+        <option value="">Todas las comunas</option>
+        @for (c of comunas; track c) {
+          <option [value]="c">{{ c }}</option>
+        }
+      </select>
+
+      <select class="filter-select" [(ngModel)]="precioMax" (change)="onSearch()">
+        <option [ngValue]="null">Cualquier precio</option>
+        <option [ngValue]="10000">Hasta $10.000</option>
+        <option [ngValue]="15000">Hasta $15.000</option>
+        <option [ngValue]="20000">Hasta $20.000</option>
+        <option [ngValue]="30000">Hasta $30.000</option>
+      </select>
+
+      <button class="btn btn-outline btn-sm" (click)="onClear()">Limpiar</button>
+    </div>
+  }
+</div>

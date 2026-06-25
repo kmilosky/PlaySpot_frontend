@@ -1,0 +1,34 @@
+<article class="recinto-card">
+  <div class="card-image">
+    <img [src]="recinto.imagen" [alt]="recinto.nombre" loading="lazy" />
+    @if (recinto.destacado) {
+      <span class="badge-destacado">Destacado</span>
+    }
+  </div>
+  <div class="card-body">
+    <div class="card-header">
+      <h3>{{ recinto.nombre }}</h3>
+      <div class="rating">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        {{ recinto.rating }}
+      </div>
+    </div>
+    <p class="location">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      {{ recinto.direccion }}, {{ recinto.comuna }}
+    </p>
+    <div class="deportes">
+      @for (deporte of recinto.deportes; track deporte) {
+        <span class="deporte-tag">{{ deporte }}</span>
+      }
+    </div>
+    <div class="card-footer">
+      <div class="precio">
+        <span class="desde">Desde</span>
+        <strong>{{ recinto.precioDesde | currency:'CLP':'symbol-narrow':'1.0-0':'es-CL' }}</strong>
+        <span class="hora">/hora</span>
+      </div>
+      <a [routerLink]="['/recintos', recinto.id]" class="btn btn-primary btn-sm">Ver detalle</a>
+    </div>
+  </div>
+</article>

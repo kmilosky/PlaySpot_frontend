@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="PlaySpot">
+  <circle cx="32" cy="32" r="32" fill="#0B6E4F"/>
+  <circle cx="32" cy="32" r="26" fill="#F7F3E3"/>
+  <path fill="#0B6E4F" d="M22 42c2-8 6-12 10-12s8 4 10 12"/>
+  <circle cx="32" cy="24" r="5" fill="#0B6E4F"/>
+  <path fill="#D4AF37" d="M44 18l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z"/>
+</svg>

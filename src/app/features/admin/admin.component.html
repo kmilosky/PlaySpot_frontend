@@ -1,0 +1,151 @@
+<div class="container">
+  <div class="page-header">
+    <h1>Panel de administración</h1>
+    <p>Vista general del sistema PlaySpot</p>
+  </div>
+
+  <div class="dashboard-cards">
+    <div class="dash-card card">
+      <span class="dash-icon">🏟️</span>
+      <div>
+        <strong>{{ stats.totalRecintos }}</strong>
+        <span>Total recintos</span>
+      </div>
+    </div>
+    <div class="dash-card card">
+      <span class="dash-icon">📋</span>
+      <div>
+        <strong>{{ stats.totalReservas }}</strong>
+        <span>Total reservas</span>
+      </div>
+    </div>
+    <div class="dash-card card">
+      <span class="dash-icon">💰</span>
+      <div>
+        <strong>{{ stats.ingresosSimulados | currency:'CLP':'symbol-narrow':'1.0-0':'es-CL' }}</strong>
+        <span>Ingresos simulados</span>
+      </div>
+    </div>
+    <div class="dash-card card">
+      <span class="dash-icon">✅</span>
+      <div>
+        <strong>{{ stats.reservasActivas }}</strong>
+        <span>Reservas activas</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="table-section">
+    <h2>Reservas del sistema</h2>
+    @if (reservas.length > 0) {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Recinto</th>
+              <th>Cancha</th>
+              <th>Fecha</th>
+              <th>Horario</th>
+              <th>Total</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of reservas; track r.id) {
+              <tr>
+                <td>{{ r.codigo }}</td>
+                <td>{{ r.recintoNombre }}</td>
+                <td>{{ r.canchaNombre }}</td>
+                <td>{{ r.fecha | date:'shortDate':'':'es-CL' }}</td>
+                <td>{{ r.horaInicio }} - {{ r.horaFin }}</td>
+                <td>{{ r.total | currency:'CLP':'symbol-narrow':'1.0-0':'es-CL' }}</td>
+                <td><app-status-badge [estado]="r.estado" /></td>
+                <td>
+                  <button
+                    type="button"
+                    class="btn btn-danger btn-sm"
+                    (click)="eliminarReserva(r.id, r.codigo)"
+                  >
+                    Eliminar
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="empty-state card">
+        <p>No hay reservas registradas aún. Las reservas aparecerán aquí cuando los usuarios reserven.</p>
+      </div>
+    }
+  </section>
+
+  <section class="table-section">
+    <h2>Pagos (entidad Pago)</h2>
+    @if (pagos.length > 0) {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Referencia</th>
+              <th>Reserva</th>
+              <th>Método</th>
+              <th>Monto</th>
+              <th>Estado</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (p of pagos; track p.idPago) {
+              <tr>
+                <td>{{ p.referenciaTransaccion }}</td>
+                <td>{{ p.idReserva }}</td>
+                <td>{{ p.metodoPago }}</td>
+                <td>{{ p.monto | currency:'CLP':'symbol-narrow':'1.0-0':'es-CL' }}</td>
+                <td>{{ p.estadoPago }}</td>
+                <td>{{ p.fechaPago | date:'short':'':'es-CL' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="empty-state card"><p>Sin pagos registrados.</p></div>
+    }
+  </section>
+
+  <section class="table-section">
+    <h2>Historial de reservas</h2>
+    @if (historial.length > 0) {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Reserva</th>
+              <th>Estado anterior</th>
+              <th>Estado nuevo</th>
+              <th>Descripción</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (h of historial; track h.idHistorial) {
+              <tr>
+                <td>{{ h.idReserva }}</td>
+                <td>{{ h.estadoAnterior ?? '—' }}</td>
+                <td>{{ h.estadoNuevo }}</td>
+                <td>{{ h.descripcionCambio }}</td>
+                <td>{{ h.fechaCambio | date:'short':'':'es-CL' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="empty-state card"><p>Sin historial aún.</p></div>
+    }
+  </section>
+</div>

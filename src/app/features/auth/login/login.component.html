@@ -1,0 +1,35 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1>Iniciar sesión</h1>
+      <p>Accede a tu cuenta PlaySpot</p>
+    </div>
+
+    @if (error()) {
+      <div class="alert alert-error">{{ error() }}</div>
+    }
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" type="email" class="form-control" [(ngModel)]="email" name="email" placeholder="tu@email.com" />
+      </div>
+      <div class="form-group">
+        <label for="password">Contraseña</label>
+        <input id="password" type="password" class="form-control" [(ngModel)]="password" name="password" placeholder="••••••" />
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" [disabled]="loading()">
+        {{ loading() ? 'Ingresando...' : 'Iniciar sesión' }}
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      <p>¿No tienes cuenta? <a routerLink="/register">Regístrate</a></p>
+    </div>
+
+    <div class="demo-credentials">
+      <p><strong>Demo:</strong> demo&#64;playspot.cl / 123456</p>
+      <p><strong>Admin:</strong> admin&#64;playspot.cl / admin123</p>
+    </div>
+  </div>
+</div>

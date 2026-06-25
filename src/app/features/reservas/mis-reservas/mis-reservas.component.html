@@ -1,0 +1,43 @@
+<div class="container">
+  <div class="page-header">
+    <h1>Mis reservas</h1>
+    <p>Gestiona tus reservas de canchas deportivas</p>
+  </div>
+
+  @if (reservas.length > 0) {
+    <div class="reservas-list">
+      @for (reserva of reservas; track reserva.id) {
+        <div class="reserva-card card" [class.cancelada]="reserva.estado === 'cancelada'">
+          <div class="reserva-header">
+            <div>
+              <span class="codigo">{{ reserva.codigo }}</span>
+              <h3>{{ reserva.recintoNombre }}</h3>
+            </div>
+            <app-status-badge [estado]="reserva.estado" />
+          </div>
+          <div class="reserva-body">
+            <div class="info-grid">
+              <div><span>Cancha</span><strong>{{ reserva.canchaNombre }}</strong></div>
+              <div><span>Deporte</span><strong>{{ reserva.deporte }}</strong></div>
+              <div><span>Fecha</span><strong>{{ reserva.fecha | date:'mediumDate':'':'es-CL' }}</strong></div>
+              <div><span>Horario</span><strong>{{ reserva.horaInicio }} - {{ reserva.horaFin }}</strong></div>
+              <div><span>Pago</span><strong>{{ getMetodoLabel(reserva.metodoPago) }}</strong></div>
+              <div><span>Total</span><strong class="total">{{ reserva.total | currency:'CLP':'symbol-narrow':'1.0-0':'es-CL' }}</strong></div>
+            </div>
+          </div>
+          @if (reserva.estado === 'confirmada') {
+            <div class="reserva-actions">
+              <button class="btn btn-danger btn-sm" (click)="cancelar(reserva.id)">Cancelar reserva</button>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="empty-state card">
+      <h3>No tienes reservas aún</h3>
+      <p>Explora recintos deportivos y haz tu primera reserva</p>
+      <a routerLink="/recintos" class="btn btn-primary">Buscar recintos</a>
+    </div>
+  }
+</div>

@@ -1,0 +1,73 @@
+<div class="container">
+  <div class="page-header">
+    <h1>Mi perfil</h1>
+    <p>Información de tu cuenta PlaySpot</p>
+  </div>
+
+  @if (auth.user(); as user) {
+    <div class="perfil-grid">
+      <div class="card perfil-card">
+        <div class="avatar">{{ user.nombre.charAt(0) }}{{ user.apellido.charAt(0) }}</div>
+        <h2>{{ user.nombre }} {{ user.apellido }}</h2>
+        <span class="rol-badge">{{ getRolLabel(user.rol) }}</span>
+
+        <div class="info-list">
+          <div class="info-item">
+            <span>RUT</span>
+            <strong>{{ user.rut }}</strong>
+          </div>
+          <div class="info-item">
+            <span>Email</span>
+            <strong>{{ user.email }}</strong>
+          </div>
+          <div class="info-item">
+            <span>Teléfono</span>
+            <strong>{{ user.telefono }}</strong>
+          </div>
+          <div class="info-item">
+            <span>Estado cuenta</span>
+            <strong>{{ user.estadoCuenta }}</strong>
+          </div>
+          <div class="info-item">
+            <span>Miembro desde</span>
+            <strong>{{ user.fechaRegistro | date:'longDate':'':'es-CL' }}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-section">
+        <h3>Actividad</h3>
+        <div class="stats-grid">
+          <div class="stat-card card">
+            <span class="stat-number">{{ reservasCount }}</span>
+            <span class="stat-label">Total reservas</span>
+          </div>
+          <div class="stat-card card">
+            <span class="stat-number">{{ reservasActivas }}</span>
+            <span class="stat-label">Reservas activas</span>
+          </div>
+          <div class="stat-card card">
+            <span class="stat-number">{{ favoritosCount }}</span>
+            <span class="stat-label">Favoritos</span>
+          </div>
+          <div class="stat-card card">
+            <span class="stat-number">{{ notificacionesNoLeidas }}</span>
+            <span class="stat-label">Notificaciones</span>
+          </div>
+        </div>
+        <a routerLink="/mis-reservas" class="btn btn-primary">Ver mis reservas</a>
+      </div>
+    </div>
+
+    @if (favoritos.length > 0) {
+      <section class="favoritos-section">
+        <h3>Mis recintos favoritos</h3>
+        <div class="grid-cards">
+          @for (recinto of favoritos; track recinto.id) {
+            <app-recinto-card [recinto]="recinto" />
+          }
+        </div>
+      </section>
+    }
+  }
+</div>

@@ -1,0 +1,20 @@
+<div class="cancha-card" [class.selected]="selected" (click)="select.emit(cancha)">
+  <div class="cancha-header">
+    <h4>{{ cancha.nombre }}</h4>
+    <span class="deporte-badge">{{ cancha.deporte }}</span>
+  </div>
+  <div class="cancha-details">
+    <div class="detail">
+      <span class="label">Superficie</span>
+      <span>{{ cancha.superficie }}</span>
+    </div>
+    <div class="detail">
+      <span class="label">Capacidad</span>
+      <span>{{ cancha.capacidad }} personas</span>
+    </div>
+    <div class="detail">
+      <span class="label">Precio/hora</span>
+      <span class="precio">{{ cancha.precioPorHora | currency:'CLP':'symbol-narrow':'1.0-0':'es-CL' }}</span>
+    </div>
+  </div>
+</div>
