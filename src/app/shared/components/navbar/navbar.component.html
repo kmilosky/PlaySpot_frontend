@@ -1,0 +1,39 @@
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a routerLink="/" class="logo" (click)="menuOpen.set(false)">
+      <span class="logo-round">
+        <img src="assets/logo-playspot.svg" alt="PlaySpot" />
+      </span>
+      PlaySpot
+    </a>
+
+    <button class="menu-toggle" (click)="toggleMenu()" aria-label="Menú">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        @if (menuOpen()) {
+          <path d="M18 6L6 18M6 6l12 12"/>
+        } @else {
+          <path d="M3 12h18M3 6h18M3 18h18"/>
+        }
+      </svg>
+    </button>
+
+    <div class="nav-links" [class.open]="menuOpen()">
+      <a routerLink="/mapa" routerLinkActive="active" (click)="menuOpen.set(false)">Mapa</a>
+      <a routerLink="/servicios" routerLinkActive="active" (click)="menuOpen.set(false)">Servicios</a>
+      @if (auth.isLoggedIn()) {
+        <a routerLink="/home" routerLinkActive="active" (click)="menuOpen.set(false)">Inicio</a>
+        <a routerLink="/recintos" routerLinkActive="active" (click)="menuOpen.set(false)">Recintos</a>
+        <a routerLink="/mis-reservas" routerLinkActive="active" (click)="menuOpen.set(false)">Mis reservas</a>
+        <a routerLink="/perfil" routerLinkActive="active" (click)="menuOpen.set(false)">Perfil</a>
+        @if (auth.isAdmin()) {
+          <a routerLink="/admin" routerLinkActive="active" (click)="menuOpen.set(false)">Admin</a>
+        }
+        <button class="btn btn-outline btn-sm" (click)="logout()">Cerrar sesión</button>
+      } @else {
+        <a routerLink="/recintos" routerLinkActive="active" (click)="menuOpen.set(false)">Recintos</a>
+        <a routerLink="/login" class="btn btn-outline btn-sm" (click)="menuOpen.set(false)">Iniciar sesión</a>
+        <a routerLink="/register" class="btn btn-primary btn-sm" (click)="menuOpen.set(false)">Registrarse</a>
+      }
+    </div>
+  </div>
+</nav>

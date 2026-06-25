@@ -1,0 +1,58 @@
+@if (reserva) {
+  <div class="container confirm-page">
+    <div class="confirm-card">
+      <div class="confirm-icon">✓</div>
+      <h1>¡Reserva confirmada!</h1>
+      <p>Tu pago ha sido procesado exitosamente</p>
+
+      <div class="codigo-box">
+        <span>Código de reserva</span>
+        <strong>{{ reserva.codigo }}</strong>
+      </div>
+
+      <app-status-badge [estado]="reserva.estado" />
+
+      <div class="confirm-details">
+        <div class="detail-row">
+          <span>Recinto</span>
+          <strong>{{ reserva.recintoNombre }}</strong>
+        </div>
+        <div class="detail-row">
+          <span>Cancha</span>
+          <strong>{{ reserva.canchaNombre }}</strong>
+        </div>
+        <div class="detail-row">
+          <span>Deporte</span>
+          <strong>{{ reserva.deporte }}</strong>
+        </div>
+        <div class="detail-row">
+          <span>Fecha</span>
+          <strong>{{ reserva.fecha | date:'longDate':'':'es-CL' }}</strong>
+        </div>
+        <div class="detail-row">
+          <span>Horario</span>
+          <strong>{{ reserva.horaInicio }} - {{ reserva.horaFin }}</strong>
+        </div>
+        <div class="detail-row">
+          <span>Método de pago</span>
+          <strong>{{ getMetodoLabel(reserva.metodoPago) }}</strong>
+        </div>
+        @if (pago) {
+          <div class="detail-row">
+            <span>Referencia transacción</span>
+            <strong>{{ pago.referenciaTransaccion }}</strong>
+          </div>
+        }
+        <div class="detail-row total">
+          <span>Total pagado</span>
+          <strong>{{ reserva.total | currency:'CLP':'symbol-narrow':'1.0-0':'es-CL' }}</strong>
+        </div>
+      </div>
+
+      <div class="confirm-actions">
+        <a routerLink="/mis-reservas" class="btn btn-primary">Ver mis reservas</a>
+        <a routerLink="/home" class="btn btn-outline">Volver al inicio</a>
+      </div>
+    </div>
+  </div>
+}

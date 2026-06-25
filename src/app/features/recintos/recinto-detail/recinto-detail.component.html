@@ -1,0 +1,107 @@
+@if (recinto) {
+  <div class="container">
+    <a routerLink="/recintos" class="back-link">← Volver a recintos</a>
+
+    <div class="detail-hero">
+      <img [src]="recinto.imagen" [alt]="recinto.nombre" />
+      <div class="hero-overlay">
+        <h1>{{ recinto.nombre }}</h1>
+        <div class="meta">
+          <span class="rating">★ {{ recinto.rating }}</span>
+          <span>{{ recinto.comuna }}, {{ recinto.ciudad }}</span>
+          <span>{{ recinto.horarioApertura }} - {{ recinto.horarioCierre }}</span>
+          <span class="estado-badge">{{ recinto.estadoRecinto }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <div class="detail-main">
+        <section class="section">
+          <h2>Descripción</h2>
+          <p>{{ recinto.descripcion }}</p>
+        </section>
+
+        <section class="section">
+          <h2>Ubicación</h2>
+          <p class="address">{{ recinto.direccion }}, {{ recinto.comuna }}</p>
+          @if (rutaSimulada) {
+            <div class="ruta-info card">
+              <strong>🚗 Ruta simulada</strong>
+              <span>{{ rutaSimulada.distanciaKm }} km · {{ rutaSimulada.duracionEstimada }}</span>
+              <small>{{ rutaSimulada.origen }} → {{ rutaSimulada.destino }}</small>
+            </div>
+          }
+          <app-google-map
+            [latitud]="recinto.latitud"
+            [longitud]="recinto.longitud"
+            [titulo]="recinto.nombre"
+            altura="360px"
+          />
+        </section>
+
+        <section class="section">
+          <div class="section-head-row">
+            <h2>Servicios cercanos</h2>
+            <a routerLink="/servicios" class="link-more">Ver todos los servicios →</a>
+          </div>
+          <div class="servicios-list">
+            @for (servicio of recinto.serviciosCercanos; track servicio.id) {
+              <div class="servicio-item">
+                <span class="servicio-icon">{{ getServicioIcon(servicio.tipo) }}</span>
+                <div>
+                  <strong>{{ servicio.nombre }}</strong>
+                  <span class="tipo-tag">{{ getServicioLabel(servicio.tipo) }}</span>
+                  <span class="servicio-meta">{{ servicio.direccion }} · {{ servicio.distancia }}</span>
+                  <span class="servicio-meta">{{ servicio.horarioApertura }} - {{ servicio.horarioCierre }}</span>
+                </div>
+              </div>
+            }
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Canchas disponibles</h2>
+          <p class="section-sub">Selecciona una cancha para reservar</p>
+          <div class="canchas-list">
+            @for (cancha of recinto.canchas; track cancha.id) {
+              <div class="cancha-wrap">
+                <app-cancha-card
+                  [cancha]="cancha"
+                  [selected]="selectedCancha?.id === cancha.id"
+                  (select)="selectCancha($event)"
+                />
+                <small class="horario-er">Disponible: {{ getDiasDisponibles(cancha) }} · ${{ cancha.precioBloque | number:'1.0-0' }}/bloque</small>
+              </div>
+            }
+          </div>
+        </section>
+      </div>
+
+      <aside class="detail-sidebar">
+        <div class="sidebar-card">
+          <div class="precio-desde">
+            <span>Desde</span>
+            <strong>{{ recinto.precioDesde | currency:'CLP':'symbol-narrow':'1.0-0':'es-CL' }}</strong>
+            <span>/hora</span>
+          </div>
+          <div class="deportes-sidebar">
+            @for (d of recinto.deportes; track d) {
+              <span class="tag">{{ d }}</span>
+            }
+          </div>
+          <button class="btn btn-outline btn-block fav-btn" (click)="toggleFavorito()">
+            {{ esFavorito ? '★ En favoritos' : '☆ Agregar a favoritos' }}
+          </button>
+          <button
+            class="btn btn-primary btn-block"
+            [disabled]="!selectedCancha"
+            (click)="reservar()"
+          >
+            {{ selectedCancha ? 'Reservar ' + selectedCancha.nombre : 'Selecciona una cancha' }}
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+}

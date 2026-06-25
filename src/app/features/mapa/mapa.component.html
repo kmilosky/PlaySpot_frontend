@@ -1,0 +1,68 @@
+<div class="container">
+  <div class="page-header">
+    <h1>Mapa de recintos</h1>
+    <p>Encuentra canchas deportivas en Google Maps y obtén indicaciones</p>
+  </div>
+
+  <div class="mapa-layout">
+    <aside class="recintos-panel card">
+      <div class="panel-filters">
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Buscar recinto o dirección..."
+          [(ngModel)]="busqueda"
+        />
+        <select class="form-control" [(ngModel)]="comuna">
+          <option value="">Todas las comunas</option>
+          @for (c of comunas; track c) {
+            <option [value]="c">{{ c }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="recintos-list">
+        @for (r of recintosFiltrados; track r.id) {
+          <button
+            type="button"
+            class="recinto-item"
+            [class.active]="seleccionado()?.id === r.id"
+            (click)="seleccionar(r)"
+          >
+            <strong>{{ r.nombre }}</strong>
+            <span>{{ r.direccion }}, {{ r.comuna }}</span>
+            <small>{{ r.deportes.join(' · ') }} · ★ {{ r.rating }}</small>
+          </button>
+        } @empty {
+          <p class="empty">No hay recintos con esos filtros</p>
+        }
+      </div>
+    </aside>
+
+    <div class="map-panel">
+      @if (seleccionado(); as r) {
+        <div class="map-header">
+          <div>
+            <h2>{{ r.nombre }}</h2>
+            <p>{{ r.direccion }}, {{ r.comuna }}</p>
+          </div>
+          <a [routerLink]="['/recintos', r.id]" class="btn btn-primary btn-sm">Ver detalle</a>
+        </div>
+        <app-google-map
+          [latitud]="r.latitud"
+          [longitud]="r.longitud"
+          [titulo]="r.nombre"
+          altura="480px"
+        />
+        <div class="canchas-resumen card">
+          <h3>Canchas en este recinto</h3>
+          <ul>
+            @for (c of r.canchas; track c.id) {
+              <li>{{ c.nombre }} — {{ c.deporte }} — ${{ c.precioPorHora | number:'1.0-0' }}/hr</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+</div>

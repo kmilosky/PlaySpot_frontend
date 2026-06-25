@@ -1,0 +1,64 @@
+.cancha-card {
+  padding: 1.25rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--color-white);
+
+  &:hover {
+    border-color: var(--color-secondary);
+  }
+
+  &.selected {
+    border-color: var(--color-primary);
+    background: var(--color-primary-tint);
+  }
+}
+
+.cancha-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+
+  h4 {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+}
+
+.deporte-badge {
+  background: var(--color-primary);
+  color: white;
+  padding: 0.2rem 0.625rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  text-transform: capitalize;
+}
+
+.cancha-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.detail {
+  .label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.125rem;
+  }
+
+  .precio {
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+}
+
+@media (max-width: 600px) {
+  .cancha-details {
+    grid-template-columns: 1fr;
+  }
+}

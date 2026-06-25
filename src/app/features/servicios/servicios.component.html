@@ -1,0 +1,77 @@
+<div class="container">
+  <div class="page-header">
+    <h1>Servicios cerca de ti</h1>
+    <p>Restaurantes, fuentes de sodas, servicentros y talleres mecánicos cerca de los recintos</p>
+  </div>
+
+  <div class="categorias-tabs">
+    @for (cat of categorias; track cat.id) {
+      <button
+        type="button"
+        class="cat-tab"
+        [class.active]="categoriaActiva() === cat.id"
+        (click)="setCategoria(cat.id)"
+      >
+        <span class="cat-icon">{{ cat.icon }}</span>
+        {{ cat.label }}
+      </button>
+    }
+  </div>
+
+  <div class="filters-row">
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Buscar por nombre o dirección..."
+      [(ngModel)]="busqueda"
+      (ngModelChange)="filtrar()"
+    />
+    <select class="form-control" [(ngModel)]="comuna" (ngModelChange)="filtrar()">
+      <option value="">Todas las comunas</option>
+      @for (c of comunas; track c) {
+        <option [value]="c">{{ c }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="servicios-layout">
+    <div class="servicios-grid">
+      @for (s of servicios; track s.id) {
+        <article
+          class="servicio-card card"
+          [class.selected]="seleccionado()?.id === s.id"
+          (click)="seleccionar(s)"
+        >
+          <span class="tipo-badge">{{ getLabel(s.tipo) }}</span>
+          <h3>{{ s.nombre }}</h3>
+          <p class="direccion">{{ s.direccion }}</p>
+          @if (s.recintoNombre) {
+            <p class="recinto-ref">Cerca de: {{ s.recintoNombre }} ({{ s.distancia }})</p>
+          }
+          <p class="horario">🕐 {{ s.horarioApertura }} - {{ s.horarioCierre }}</p>
+          @if (s.telefono) {
+            <p class="telefono">📞 {{ s.telefono }}</p>
+          }
+        </article>
+      } @empty {
+        <div class="empty-state card">
+          <h3>No se encontraron servicios</h3>
+          <p>Prueba otra categoría o comuna</p>
+        </div>
+      }
+    </div>
+
+    @if (seleccionado(); as s) {
+      <aside class="map-sidebar">
+        <h2>{{ s.nombre }}</h2>
+        <p class="map-sub">{{ getLabel(s.tipo) }} · {{ s.direccion }}</p>
+        <app-google-map
+          [latitud]="s.latitud"
+          [longitud]="s.longitud"
+          [titulo]="s.nombre"
+          altura="320px"
+        />
+      </aside>
+    }
+  </div>
+</div>

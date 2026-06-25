@@ -1,0 +1,119 @@
+@if (recinto && cancha) {
+  <div class="container">
+    <a [routerLink]="['/recintos', recinto.id]" class="back-link">← Volver al recinto</a>
+
+    <div class="page-header">
+      <h1>Confirmar reserva</h1>
+      <p>{{ recinto.nombre }} · {{ cancha.nombre }}</p>
+    </div>
+
+    @if (error()) {
+      <div class="alert alert-error">{{ error() }}</div>
+    }
+
+    <div class="reserva-grid">
+      <div class="reserva-form">
+        <section class="card section-card">
+          <h2>Selecciona fecha</h2>
+          <input type="date" class="form-control" [(ngModel)]="fecha" [min]="minDate" />
+        </section>
+
+        <section class="card section-card">
+          <h2>Selecciona horario</h2>
+          <div class="horarios-grid">
+            @for (h of horariosDisponibles; track h.hora) {
+              <button
+                type="button"
+                class="horario-btn"
+                [class.selected]="horaSeleccionada === h.hora"
+                (click)="horaSeleccionada = h.hora"
+              >
+                {{ h.hora }}
+              </button>
+            }
+          </div>
+        </section>
+
+        <section class="card section-card">
+          <h2>Duración</h2>
+          <select class="form-control" [(ngModel)]="duracion">
+            <option [ngValue]="1">1 hora</option>
+            <option [ngValue]="2">2 horas</option>
+            <option [ngValue]="3">3 horas</option>
+          </select>
+        </section>
+
+        <section class="card section-card">
+          <h2>Método de pago</h2>
+          <div class="pago-options">
+            <label class="pago-option" [class.selected]="metodoPago === 'webpay'">
+              <input type="radio" name="pago" value="webpay" [(ngModel)]="metodoPago" />
+              <span class="pago-icon">💳</span>
+              <div>
+                <strong>WebPay</strong>
+                <small>Pago con tarjeta débito/crédito</small>
+              </div>
+            </label>
+            <label class="pago-option" [class.selected]="metodoPago === 'tarjeta'">
+              <input type="radio" name="pago" value="tarjeta" [(ngModel)]="metodoPago" />
+              <span class="pago-icon">🏦</span>
+              <div>
+                <strong>Tarjeta</strong>
+                <small>Visa, Mastercard, Amex</small>
+              </div>
+            </label>
+            <label class="pago-option" [class.selected]="metodoPago === 'transferencia'">
+              <input type="radio" name="pago" value="transferencia" [(ngModel)]="metodoPago" />
+              <span class="pago-icon">📱</span>
+              <div>
+                <strong>Transferencia</strong>
+                <small>Transferencia bancaria</small>
+              </div>
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <aside class="resumen-card card">
+        <h2>Resumen</h2>
+        <div class="resumen-item">
+          <span>Recinto</span>
+          <strong>{{ recinto.nombre }}</strong>
+        </div>
+        <div class="resumen-item">
+          <span>Cancha</span>
+          <strong>{{ cancha.nombre }}</strong>
+        </div>
+        <div class="resumen-item">
+          <span>Deporte</span>
+          <strong>{{ cancha.deporte }}</strong>
+        </div>
+        <div class="resumen-item">
+          <span>Fecha</span>
+          <strong>{{ fecha | date:'longDate':'':'es-CL' }}</strong>
+        </div>
+        @if (horaSeleccionada) {
+          <div class="resumen-item">
+            <span>Horario</span>
+            <strong>{{ horaSeleccionada }} ({{ duracion }}h)</strong>
+          </div>
+        }
+        <div class="resumen-item">
+          <span>Precio/hora</span>
+          <strong>{{ cancha.precioPorHora | currency:'CLP':'symbol-narrow':'1.0-0':'es-CL' }}</strong>
+        </div>
+        <div class="resumen-total">
+          <span>Total</span>
+          <strong>{{ total | currency:'CLP':'symbol-narrow':'1.0-0':'es-CL' }}</strong>
+        </div>
+        <button
+          class="btn btn-primary btn-block"
+          (click)="confirmar()"
+          [disabled]="loading() || !horaSeleccionada"
+        >
+          {{ loading() ? 'Procesando pago...' : 'Confirmar y pagar' }}
+        </button>
+      </aside>
+    </div>
+  </div>
+}

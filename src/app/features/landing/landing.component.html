@@ -1,0 +1,67 @@
+<section class="hero">
+  <div class="container hero-content">
+    <div class="hero-text">
+      <h1>Encuentra y reserva tu cancha ideal</h1>
+      <p>PlaySpot conecta deportistas con los mejores recintos deportivos de Chile. Reserva, paga y llega a jugar.</p>
+    </div>
+
+    <div class="hero-search">
+      <app-search-bar
+        [deportes]="deportes"
+        [comunas]="comunas"
+        [showFilters]="true"
+        (search)="onSearch($event)"
+      />
+    </div>
+
+    <div class="hero-actions">
+      <a routerLink="/register" class="btn btn-primary">Reservar ahora</a>
+      <a routerLink="/recintos" class="btn btn-secondary">Explorar recintos</a>
+    </div>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="container">
+    <h2>¿Cómo funciona?</h2>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-icon">1</div>
+        <h3>Busca</h3>
+        <p>Encuentra recintos deportivos cerca de ti filtrando por deporte, comuna y precio.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">2</div>
+        <h3>Reserva</h3>
+        <p>Selecciona cancha, fecha y horario disponible. Revisa el resumen antes de pagar.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">3</div>
+        <h3>Paga y juega</h3>
+        <p>Simula tu pago con WebPay, tarjeta o transferencia. Recibe tu código de confirmación.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="destacados">
+  <div class="container">
+    <div class="section-header">
+      <h2>Recintos destacados</h2>
+      <a routerLink="/recintos" class="link-more">Ver todos →</a>
+    </div>
+    <div class="grid-cards">
+      @for (recinto of destacados; track recinto.id) {
+        <app-recinto-card [recinto]="recinto" />
+      }
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container cta-content">
+    <h2>¿Listo para jugar?</h2>
+    <p>Crea tu cuenta gratis y comienza a reservar canchas en minutos.</p>
+    <a routerLink="/register" class="btn btn-primary">Crear cuenta gratis</a>
+  </div>
+</section>
